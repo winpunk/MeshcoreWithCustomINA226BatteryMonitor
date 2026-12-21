@@ -76,6 +76,7 @@ public:
     float getTxState() const;
     float getSoC_mAh() const { return soc_mAh_; }    
     float getmAh_since_full() const { return mAh_since_full_; }
+    float getmAh_charged() const { return charged_mAh_; }
     float getVoltage() const { return last_voltage_; }
     float getCurrentMA() const { return last_current_mA_; }
     float getLearnedCapacity_mAh() const { return cfg_.capacity_mAh; }
@@ -110,6 +111,7 @@ private:
     float last_voltage_;
     float last_current_mA_;
     float temp_current_mA_;
+    float charged_mAh_;
 
     uint32_t last_idle_sample_us_;
     uint32_t last_non_resting_us_;

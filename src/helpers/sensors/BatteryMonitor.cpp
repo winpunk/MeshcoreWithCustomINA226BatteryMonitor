@@ -8,6 +8,7 @@ BatteryMonitor::BatteryMonitor(const Config& cfg, INA226& ina, FILESYSTEM& fs, M
       micros_(micros), 
       soc_mAh_(0), mAh_since_full_(0),
       last_voltage_(0), last_current_mA_(0),
+      temp_current_mA_(0), charged_mAh_(0),
       last_idle_sample_us_(0), last_non_resting_us_(0),
       full_condition_start_us_(0), full_condition_active_(false),
       empty_condition_start_us_(0), empty_condition_active_(false),
@@ -236,6 +237,7 @@ void BatteryMonitor::applyCoulombDelta(float current_mA, float dt_hours) {
         // Charging
         float charge_in_mAh = current_mA * dt_hours * cfg_.charge_efficiency;
         soc_mAh_ += charge_in_mAh;
+        charged_mAh_ += charge_in_mAh;
     } else {
         // Discharging
         float charge_out_mAh = current_mA * dt_hours;
@@ -264,6 +266,7 @@ void BatteryMonitor::checkResync(bool resting) {
         } else if ((now - full_condition_start_us_) >= cfg_.full_confirm_time_s * 1000000UL) {
             soc_mAh_ = cfg_.capacity_mAh;
             mAh_since_full_ = 0.0f;
+            charged_mAh_ = 0.0f;
             full_condition_active_ = false;
         }
     } else {

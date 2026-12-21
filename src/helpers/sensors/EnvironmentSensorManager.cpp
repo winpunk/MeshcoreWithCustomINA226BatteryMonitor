@@ -146,7 +146,7 @@ static BatteryMonitor::Config cfg = {
     .full_voltage_threshold     = 3.6f,
     .empty_voltage_threshold    = 3.0f,
     .taper_current_mA           = 200.0f,
-    .rest_current_threshold_mA  = 15.0f,
+    .rest_current_threshold_mA  = 20.0f,
     .full_confirm_time_s        = 300,
     .empty_confirm_time_s       = 60,
     .low_batt_voltage           = 3.10f,
@@ -439,6 +439,7 @@ static void query_ina226(uint8_t ch, uint8_t, CayenneLPP& lpp) {
   lpp.addGenericSensor(ch, batteryMonitor.getmAh_since_full());
   lpp.addAltitude(ch, batteryMonitor.getLearnedCapacity_mAh());
   lpp.addDirection(ch, batteryMonitor.getState());
+  lpp.addPower(ch, batteryMonitor.getmAh_charged());
 }
 #endif
 
